@@ -4,7 +4,7 @@
     "Show detailed info when video starts"). When a video goes full screen it shows, for 10 seconds:
       - the same panel as the Info button (art, title/logo, info line, plot), and
       - a row of media flags read from the PLAYER (not the library): resolution, aspect,
-        video codec, HDR / Dolby Vision (with signde's FEL / MEL flags), audio codec / Atmos, channels.
+        video codec, HDR / Dolby Vision (YB profile flags: P7 FEL, P7 MEL, P8, P5), audio codec / Atmos, channels.
     Helper: Custom_1155_StartInfoReset.xml. Settings: Skin settings > Playback > Start info
     (SkinSettings_Items_Playback in Includes_SkinSettings.xml, labels in Includes_Labels.xml).
     Settings it reads (defaults when never set: on, 10 seconds, panel and flags):

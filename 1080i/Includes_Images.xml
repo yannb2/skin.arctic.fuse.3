@@ -154,8 +154,14 @@
     </variable>
 
     <variable name="Image_Furniture_HDRType">
-        <value condition="String.IsEqual(ListItem.HdrType,dolbyvision) + String.StartsWith(ListItem.DvProfile,7.) + String.Contains(ListItem.DvProfile,FEL)">resource://resource.images.mediaflags.signde/color/hdr/dolbyvision_fel.png</value>
-        <value condition="String.IsEqual(ListItem.HdrType,dolbyvision) + String.StartsWith(ListItem.DvProfile,7.) + String.Contains(ListItem.DvProfile,MEL)">resource://resource.images.mediaflags.signde/color/hdr/dolbyvision_mel.png</value>
+        <!-- YB fork: Dolby Vision flags name the profile (P7 FEL, P7 MEL, P7, P8, P5) instead of signde's color-coded
+             flag. ListItem.DvProfile is a CoreELEC avdvplus/p3i library field; when it's empty the plain DV flag below shows.
+             Images made by yb/make_dv_flags.py. -->
+        <value condition="String.IsEqual(ListItem.HdrType,dolbyvision) + String.StartsWith(ListItem.DvProfile,7.) + String.Contains(ListItem.DvProfile,FEL)">special://skin/extras/yb/flags/dv/p7_fel.png</value>
+        <value condition="String.IsEqual(ListItem.HdrType,dolbyvision) + String.StartsWith(ListItem.DvProfile,7.) + String.Contains(ListItem.DvProfile,MEL)">special://skin/extras/yb/flags/dv/p7_mel.png</value>
+        <value condition="String.IsEqual(ListItem.HdrType,dolbyvision) + String.StartsWith(ListItem.DvProfile,7.)">special://skin/extras/yb/flags/dv/p7.png</value>
+        <value condition="String.IsEqual(ListItem.HdrType,dolbyvision) + String.StartsWith(ListItem.DvProfile,8.)">special://skin/extras/yb/flags/dv/p8.png</value>
+        <value condition="String.IsEqual(ListItem.HdrType,dolbyvision) + String.StartsWith(ListItem.DvProfile,5.)">special://skin/extras/yb/flags/dv/p5.png</value>
         <value condition="String.IsEqual(ListItem.HdrType,dolbyvision) | String.Contains(ListItem.FileNameAndPath,Dolby Vision) | String.Contains(ListItem.FileNameAndPath,DolbyVision) | String.Contains(ListItem.FileNameAndPath,DOVI) | String.Contains(ListItem.FileNameAndPath,DoVi) | String.Contains(ListItem.FileNameAndPath,.DV.) | String.Contains(ListItem.FileNameAndPath, DV ) | String.Contains(ListItem.FileNameAndPath,-DV) | String.Contains(ListItem.FileNameAndPath,_DV)">resource://resource.images.mediaflags.signde/color/hdr/dolbyvision.png</value>
         <value condition="String.IsEqual(ListItem.HdrType,hdr10) + [String.Contains(ListItem.FileNameAndPath,hdr10plus) | String.Contains(ListItem.FileNameAndPath,HDR10Plus) | String.Contains(ListItem.FileNameAndPath,HDR10PLUS) | String.Contains(ListItem.FileNameAndPath,HDR10P)]">resource://resource.images.mediaflags.signde/color/hdr/hdr10plus.png</value>
         <value>$INFO[ListItem.HdrType,resource://resource.images.mediaflags.signde/color/hdr/,.png]</value>
@@ -952,8 +958,13 @@
 
     <!-- Playback flags describe the source even when VS10 converts the output. -->
     <variable name="Image_OSD_SourceHDRType">
-        <value condition="String.Contains(Player.Process(video.source.hdr.type),Dolby Vision) + String.Contains(Player.Process(video.dovi.el.type),full)">resource://resource.images.mediaflags.signde/color/hdr/dolbyvision_fel.png</value>
-        <value condition="String.Contains(Player.Process(video.source.hdr.type),Dolby Vision) + String.Contains(Player.Process(video.dovi.el.type),minimum)">resource://resource.images.mediaflags.signde/color/hdr/dolbyvision_mel.png</value>
+        <!-- YB fork: Dolby Vision flags name the profile and enhancement layer, read from the player (CoreELEC avdvplus):
+             video.dovi.el.type is full (FEL) or minimum (MEL), video.dovi.profile the profile number. -->
+        <value condition="String.Contains(Player.Process(video.source.hdr.type),Dolby Vision) + String.Contains(Player.Process(video.dovi.el.type),full)">special://skin/extras/yb/flags/dv/p7_fel.png</value>
+        <value condition="String.Contains(Player.Process(video.source.hdr.type),Dolby Vision) + String.Contains(Player.Process(video.dovi.el.type),minimum)">special://skin/extras/yb/flags/dv/p7_mel.png</value>
+        <value condition="String.Contains(Player.Process(video.source.hdr.type),Dolby Vision) + String.Contains(Player.Process(video.dovi.profile),7)">special://skin/extras/yb/flags/dv/p7.png</value>
+        <value condition="String.Contains(Player.Process(video.source.hdr.type),Dolby Vision) + String.Contains(Player.Process(video.dovi.profile),8)">special://skin/extras/yb/flags/dv/p8.png</value>
+        <value condition="String.Contains(Player.Process(video.source.hdr.type),Dolby Vision) + String.Contains(Player.Process(video.dovi.profile),5)">special://skin/extras/yb/flags/dv/p5.png</value>
         <value condition="String.Contains(Player.Process(video.source.hdr.type),Dolby Vision)">resource://resource.images.mediaflags.signde/color/hdr/dolbyvision.png</value>
         <value condition="String.Contains(Player.Process(video.source.hdr.type),HDR10) + !String.IsEqual(Player.Process(video.source.hdr.type),HDR10)">resource://resource.images.mediaflags.signde/color/hdr/hdr10plus.png</value>
         <value condition="String.IsEqual(Player.Process(video.source.hdr.type),HDR10)">resource://resource.images.mediaflags.signde/color/hdr/hdr10.png</value>
